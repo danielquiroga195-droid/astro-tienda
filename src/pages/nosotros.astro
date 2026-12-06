@@ -1,0 +1,110 @@
+---
+// src/pages/nosotros.astro
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footerr.astro';
+import Beneficio from '../components/Beneficio.astro';
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+    <title>Nosotros - Tienda Austro</title>
+  </head>
+  <body style="margin: 0; padding: 0; background-color: #faf7f2; font-family: system-ui, -apple-system, sans-serif;">
+    <Navbar />
+
+    <main class="nosotros-section">
+      <div class="nosotros-container">
+        <section class="hero-nosotros">
+          <span class="badge">Nuestra Historia</span>
+          <h1>Artesanía auténtica del sur del Ecuador</h1>
+          <p>
+            En <strong>Tienda Austro</strong> conectamos el talento de los maestros artesanos de Cuenca,
+            Gualaceo, Chordeleg y Sígsig directamente con tu hogar. Cada pieza conserva técnicas
+            ancestrales transmitidas de generación en generación.
+          </p>
+        </section>
+
+        <section class="beneficios-grid">
+          <Beneficio
+            icono="🧶"
+            titulo="100% Hecho a Mano"
+            texto="Cada sombrero, joya o cerámica es elaborada de forma artesanal sin procesos industriales."
+          />
+          <Beneficio
+            icono="🤝"
+            titulo="Comercio Justo"
+            texto="Trabajamos sin intermediarios para garantizar pagos justos a las familias artesanas del Austro."
+          />
+          <Beneficio
+            icono="🚚"
+            titulo="Envíos Seguros en Cuenca"
+            texto="Entregamos tus productos embalados con cuidado el mismo día dentro del perímetro urbano."
+          />
+        </section>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .nosotros-section {
+    padding: 3rem 2rem 4.5rem;
+    min-height: calc(100vh - 140px);
+  }
+
+  .nosotros-container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .hero-nosotros {
+    background-color: #ffffff;
+    border: 1px solid #f0ebe3;
+    border-radius: 16px;
+    padding: 2.25rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 14px rgba(43, 35, 29, 0.04);
+  }
+
+  .badge {
+    display: inline-block;
+    background-color: #f3e4cf;
+    color: #9c6228;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-nosotros h1 {
+    margin: 0 0 0.75rem 0;
+    font-size: 1.85rem;
+    color: #261f1a;
+  }
+
+  .hero-nosotros p {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #6e645c;
+    line-height: 1.6;
+    max-width: 760px;
+  }
+
+  .beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 850px) {
+    .beneficios-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,12 +1,12 @@
 ---
 // src/components/Navbar.astro
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="navbar">
   <div class="navbar-container">
     <a href="/" class="brand">
       <span class="brand-icon">
-        <!-- Ícono de sombrero minimalista en SVG -->
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 16h20" />
           <path d="M6 16v-3a6 6 0 0 1 12 0v3" />
@@ -17,8 +17,9 @@
     </a>
 
     <nav class="nav-links">
-      <a href="/" class="nav-link">Inicio</a>
-      <a href="/productos" class="nav-link active">Productos</a>
+      <a href="/" class={`nav-link ${currentPath === '/' ? 'active' : ''}`}>Inicio</a>
+      <a href="/" class={`nav-link ${currentPath === '/productos' ? 'active' : ''}`}>Productos</a>
+      <a href="/nosotros" class={`nav-link ${currentPath.startsWith('/nosotros') ? 'active' : ''}`}>Nosotros</a>
     </nav>
   </div>
 </header>
@@ -71,7 +72,9 @@
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
-    transition: color 0.2s ease;
+    padding: 0.45rem 1rem;
+    border-radius: 9999px;
+    transition: all 0.2s ease;
   }
 
   .nav-link:hover {
@@ -81,8 +84,6 @@
   .nav-link.active {
     background-color: #a9442a;
     color: #ffffff;
-    padding: 0.45rem 1.1rem;
-    border-radius: 9999px;
     font-weight: 600;
   }
 </style>
