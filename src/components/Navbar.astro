@@ -17,10 +17,11 @@ const currentPath = Astro.url.pathname;
     </a>
 
     <nav class="nav-links">
-      <a href="/" class={`nav-link ${currentPath === '/' ? 'active' : ''}`}>Inicio</a>
-      <a href="/" class={`nav-link ${currentPath === '/productos' ? 'active' : ''}`}>Productos</a>
-      <a href="/nosotros" class={`nav-link ${currentPath.startsWith('/nosotros') ? 'active' : ''}`}>Nosotros</a>
-    </nav>
+  <a href="/" class={`nav-link ${currentPath === '/' ? 'active' : ''}`}>Inicio</a>
+  <a href="/productos" class={`nav-link ${currentPath.startsWith('/productos') ? 'active' : ''}`}>Productos</a>
+  <a href="/nosotros" class={`nav-link ${currentPath.startsWith('/nosotros') ? 'active' : ''}`}>Nosotros</a>
+  <a href="/contacto" class={`nav-link ${currentPath.startsWith('/contacto') ? 'active' : ''}`}>Contacto</a>
+</nav>
   </div>
 </header>
 
