@@ -1,0 +1,190 @@
+---
+// src/pages/mapa-del-sitio.astro
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { productos, obtenerCategorias } from '../data/productos.js';
+
+const categorias = obtenerCategorias();
+---
+
+<Layout title="Mapa del sitio - Tienda Austro">
+  <Breadcrumbs
+    items={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Mapa del sitio' }
+    ]}
+  />
+
+  <main class="sitemap-page">
+    <header class="sitemap-header">
+      <h1>Mapa del sitio</h1>
+      <p>Estructura completa de páginas, categorías artesanales y fichas de producto de Tienda Austro.</p>
+    </header>
+
+    <div class="sitemap-grid">
+      <section class="sitemap-card" aria-labelledby="paginas-principales">
+        <h2 id="paginas-principales">Páginas principales</h2>
+        <ul class="sitemap-list">
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/productos">Catálogo de productos</a></li>
+          <li><a href="/nosotros">Nosotros</a></li>
+          <li><a href="/contacto">Contacto</a></li>
+        </ul>
+      </section>
+
+      <section class="sitemap-card sitemap-card--wide" aria-labelledby="arbol-catalogo">
+        <h2 id="arbol-catalogo">Categorías y productos</h2>
+        <div class="categorias-grid">
+          {categorias.map((cat) => {
+            const itemsCat = productos.filter((p) => p.categoriaSlug === cat.slug);
+            return (
+              <article class="categoria-bloque">
+                <h3>
+                  <a href={`/productos/categoria/${cat.slug}`}>{cat.nombre}</a>
+                  <span class="badge">{itemsCat.length}</span>
+                </h3>
+                <ul>
+                  {itemsCat.map((prod) => (
+                    <li>
+                      <a href={`/productos/${prod.slug}`}>{prod.nombre}</a>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .sitemap-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.75rem 1.5rem 3.5rem;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .sitemap-header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e2dcd5;
+  }
+
+  .sitemap-header h1 {
+    margin: 0 0 0.4rem;
+    font-size: 2rem;
+    color: #2b231d;
+  }
+
+  .sitemap-header p {
+    margin: 0;
+    color: #5c5148;
+  }
+
+  .sitemap-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .sitemap-card {
+    background: #fcfaf7;
+    border: 1px solid #dfd7cd;
+    border-radius: 14px;
+    padding: 1.35rem 1.5rem;
+  }
+
+  .sitemap-card h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    color: #2b231d;
+  }
+
+  .sitemap-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .sitemap-list a {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    background: #2b231d;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .sitemap-list a:hover {
+    background: #a9442a;
+  }
+
+  .categorias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .categoria-bloque {
+    background: #ffffff;
+    border: 1px solid #e6dfd7;
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+  }
+
+  .categoria-bloque h3 {
+    margin: 0 0 0.7rem;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .categoria-bloque h3 a {
+    color: #a9442a;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .categoria-bloque h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .badge {
+    font-size: 0.78rem;
+    background: #f3ece4;
+    color: #2b231d;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .categoria-bloque ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .categoria-bloque li a {
+    color: #2b231d;
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+
+  .categoria-bloque li a:hover {
+    color: #a9442a;
+    text-decoration: underline;
+  }
+</style>

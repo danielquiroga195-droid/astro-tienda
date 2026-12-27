@@ -1,38 +1,106 @@
 ---
 // src/components/Navbar.astro
+import { obtenerCategorias } from '../data/productos.js';
+
 const currentPath = Astro.url.pathname;
+const categorias = obtenerCategorias();
+const enProductos = currentPath.startsWith('/productos');
 ---
 
 <header class="navbar">
   <div class="navbar-container">
     <a href="/" class="brand">
-      <span class="brand-icon">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 16h20" />
-          <path d="M6 16v-3a6 6 0 0 1 12 0v3" />
-          <path d="M6 13h12" />
-        </svg>
-      </span>
       <span class="brand-name">Tienda Austro</span>
     </a>
 
-    <nav class="nav-links" aria-label="Navegación principal">
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      aria-label="Abrir o cerrar menú de navegación"
+    >
+      Menú
+    </button>
+
+    <nav id="menu-principal" class="nav-links" aria-label="Navegación principal">
       <a href="/" class={`nav-link ${currentPath === '/' ? 'active' : ''}`}>Inicio</a>
-      <a href="/productos" class={`nav-link ${currentPath.startsWith('/productos') ? 'active' : ''}`}>Productos</a>
+
+      <div class={`dropdown ${enProductos ? 'is-current' : ''}`}>
+        <div class="dropdown-trigger">
+          <a href="/productos" class={`nav-link ${enProductos ? 'active' : ''}`}>Productos</a>
+          <button
+            type="button"
+            class="dropdown-btn"
+            aria-expanded="false"
+            aria-controls="submenu-productos"
+            aria-label="Mostrar categorías de productos"
+          >
+            ▾
+          </button>
+        </div>
+
+        <ul id="submenu-productos" class="dropdown-menu" role="menu">
+          <li role="none">
+            <a href="/productos" role="menuitem" class="dropdown-item">Ver todo el catálogo</a>
+          </li>
+          {categorias.map((cat) => (
+            <li role="none">
+              <a
+                href={`/productos/categoria/${cat.slug}`}
+                role="menuitem"
+                class={`dropdown-item ${currentPath.includes(`/categoria/${cat.slug}`) ? 'active-sub' : ''}`}
+              >
+                {cat.nombre}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <a href="/nosotros" class={`nav-link ${currentPath.startsWith('/nosotros') ? 'active' : ''}`}>Nosotros</a>
       <a href="/contacto" class={`nav-link ${currentPath.startsWith('/contacto') ? 'active' : ''}`}>Contacto</a>
+      <a href="/mapa-del-sitio" class={`nav-link ${currentPath.startsWith('/mapa-del-sitio') ? 'active' : ''}`}>Mapa del sitio</a>
     </nav>
   </div>
 </header>
+
+<script>
+  const menuBtn = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#menu-principal');
+  const dropdown = document.querySelector('.dropdown');
+  const dropdownBtn = document.querySelector('.dropdown-btn');
+
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', () => {
+      const abierto = nav.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', String(abierto));
+    });
+  }
+
+  if (dropdown && dropdownBtn) {
+    dropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const abierto = dropdown.classList.toggle('is-open');
+      dropdownBtn.setAttribute('aria-expanded', String(abierto));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('is-open');
+        dropdownBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
 
 <style>
   .navbar {
     background-color: #2b231d;
     color: #ffffff;
-    padding: 0.9rem 2rem;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    box-sizing: border-box;
-    width: 100%;
+    padding: 0.85rem 1.5rem;
+    position: relative;
+    z-index: 50;
   }
 
   .navbar-container {
@@ -42,50 +110,45 @@ const currentPath = Astro.url.pathname;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
+    flex-wrap: wrap;
   }
 
   .brand {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    text-decoration: none;
     color: #ffffff;
+    text-decoration: none;
     font-weight: 700;
-    font-size: 1.05rem;
-    flex-shrink: 0;
+    font-size: 1.1rem;
   }
 
-  .brand-icon {
+  .menu-toggle {
+    display: none;
     background-color: #a9442a;
     color: #ffffff;
-    width: 32px;
-    height: 32px;
+    border: none;
     border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    padding: 0.45rem 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
   }
 
   .nav-links {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 1.25rem;
+    gap: 0.5rem;
     flex-wrap: wrap;
   }
 
   .nav-link {
     color: #e5ded8;
     text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 500;
-    padding: 0.45rem 1rem;
+    padding: 0.45rem 0.85rem;
     border-radius: 9999px;
-    transition: all 0.2s ease;
-    white-space: nowrap;
+    font-size: 0.92rem;
+    display: inline-block;
   }
 
   .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
     color: #ffffff;
   }
 
@@ -95,33 +158,113 @@ const currentPath = Astro.url.pathname;
     font-weight: 600;
   }
 
+  .dropdown {
+    position: relative;
+  }
+
+  .dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+  }
+
+  .dropdown-btn {
+    background: transparent;
+    color: #e5ded8;
+    border: 1px solid rgba(229, 222, 216, 0.35);
+    border-radius: 9999px;
+    padding: 0.35rem 0.55rem;
+    cursor: pointer;
+    font-size: 0.82rem;
+    line-height: 1;
+  }
+
+  .dropdown-btn:hover {
+    color: #ffffff;
+    border-color: #ffffff;
+  }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.45rem);
+    left: 0;
+    min-width: 210px;
+    list-style: none;
+    margin: 0;
+    padding: 0.45rem;
+    background-color: #3a2f27;
+    border: 1px solid #5a493d;
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    z-index: 100;
+  }
+
+  @media (min-width: 769px) {
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      display: block;
+    }
+  }
+
+  .dropdown.is-open .dropdown-menu {
+    display: block;
+  }
+
+  .dropdown-item {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: #f4efe9;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 0.9rem;
+  }
+
+  .dropdown-item:hover,
+  .dropdown-item.active-sub {
+    background-color: #a9442a;
+    color: #ffffff;
+  }
+
   @media (max-width: 768px) {
-    .navbar {
-      padding: 0.85rem 1rem;
-    }
-
-    .navbar-container {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.75rem;
-    }
-
-    .brand {
-      justify-content: center;
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
     }
 
     .nav-links {
+      display: none;
       flex-direction: column;
       align-items: stretch;
-      gap: 0.4rem;
+      width: 100%;
+      gap: 0.35rem;
+      padding-top: 0.5rem;
+    }
+
+    .nav-links.is-open {
+      display: flex;
+    }
+
+    .dropdown-trigger {
+      justify-content: space-between;
       width: 100%;
     }
 
-    .nav-link {
-      text-align: center;
-      padding: 0.55rem 0.9rem;
+    .dropdown-trigger .nav-link {
+      flex: 1;
       border-radius: 8px;
-      white-space: normal;
+    }
+
+    .dropdown-menu {
+      position: static;
+      box-shadow: none;
+      margin-top: 0.35rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .nav-link {
+      border-radius: 8px;
     }
   }
 </style>

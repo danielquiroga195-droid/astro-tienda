@@ -1,0 +1,40 @@
+---
+// src/pages/productos/categoria/[categoria].astro
+import Layout from '../../../layouts/Layout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { productos, obtenerCategorias } from '../../../data/productos.js';
+
+export function getStaticPaths() {
+  return obtenerCategorias().map((cat) => ({
+    params: { categoria: cat.slug },
+    props: { categoriaNombre: cat.nombre, categoriaSlug: cat.slug }
+  }));
+}
+
+const { categoriaNombre, categoriaSlug } = Astro.props;
+const filtrados = productos.filter((p) => p.categoriaSlug === categoriaSlug);
+---
+
+<Layout title={`${categoriaNombre} - Tienda Austro`}>
+  <Breadcrumbs
+    items={[
+      { label: 'Inicio', href: '/' },
+      { label: 'Productos', href: '/productos' },
+      { label: categoriaNombre }
+    ]}
+  />
+
+  <main style="max-width: 1120px; margin: 0 auto; padding: 1.5rem;">
+    <h1>{categoriaNombre}</h1>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+      {filtrados.map((item) => (
+        <article style="border: 1px solid #d4d4d4; border-radius: 10px; padding: 1rem;">
+          <h2>{item.nombre}</h2>
+          <p>{item.descripcion}</p>
+          <p><strong>${item.precio.toFixed(2)}</strong></p>
+          <a href={`/productos/${item.slug}`}>Ver detalle</a>
+        </article>
+      ))}
+    </div>
+  </main>
+</Layout>
